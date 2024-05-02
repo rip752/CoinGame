@@ -14,6 +14,7 @@ spec:
   template:
     metadata:
       annotations:
+        checksum/config: {{ include (print $.Template.BasePath "/webapi/configmap.yaml") . | sha256sum }}
       labels:
         com.ubix.network: {{ .Values.webapi.name }}
     spec:
@@ -34,6 +35,82 @@ spec:
           volumeMounts: {{- toYaml .Values.webapi.volumeMounts | nindent 12 }}
           {{- end }}
           imagePullPolicy: {{ .Values.global.pullPolicy | quote }}
+          env:
+            - name: REFUNDS_DB_PATH
+              valueFrom:
+                configMapKeyRef:
+                  key: REFUNDS_DB_PATH
+                  name: {{ .Values.webapi.name }}-config-map
+            - name: OPERATIONS_LOG_DB_PATH
+              valueFrom:
+                configMapKeyRef:
+                  key: OPERATIONS_LOG_DB_PATH
+                  name: {{ .Values.webapi.name }}-config-map
+            - name: CIL_UTILS_API_URL
+              valueFrom:
+                configMapKeyRef:
+                  key: CIL_UTILS_API_URL
+                  name: {{ .Values.webapi.name }}-config-map
+            - name: CIL_UTILS_RPC_PORT
+              valueFrom:
+                configMapKeyRef:
+                  key: CIL_UTILS_RPC_PORT
+                  name: {{ .Values.webapi.name }}-config-map
+            - name: CIL_UTILS_RPC_ADDRESS
+              valueFrom:
+                configMapKeyRef:
+                  key: CIL_UTILS_RPC_ADDRESS
+                  name: {{ .Values.webapi.name }}-config-map
+            - name: CIL_UTILS_RPC_USER
+              valueFrom:
+                configMapKeyRef:
+                  key: CIL_UTILS_RPC_USER
+                  name: {{ .Values.webapi.name }}-config-map
+            - name: CIL_UTILS_RPC_PASS
+              valueFrom:
+                configMapKeyRef:
+                  key: CIL_UTILS_RPC_PASS
+                  name: {{ .Values.webapi.name }}-config-map
+            - name: POOL_WALLET_ADDRESS
+              valueFrom:
+                configMapKeyRef:
+                  key: POOL_WALLET_ADDRESS
+                  name: {{ .Values.webapi.name }}-config-map
+            - name: POOL_WALLET_PRIVATE_KEY
+              valueFrom:
+                configMapKeyRef:
+                  key: POOL_WALLET_PRIVATE_KEY
+                  name: {{ .Values.webapi.name }}-config-map
+            - name: POOL_WALLET_PUBLIC_KEY
+              valueFrom:
+                configMapKeyRef:
+                  key: POOL_WALLET_PUBLIC_KEY
+                  name: {{ .Values.webapi.name }}-config-map
+            - name: PROJECT_WALLET_ADDRESS
+              valueFrom:
+                configMapKeyRef:
+                  key: PROJECT_WALLET_ADDRESS
+                  name: {{ .Values.webapi.name }}-config-map
+            - name: PROFIT_WALLET_ADDRESS
+              valueFrom:
+                configMapKeyRef:
+                  key: PROFIT_WALLET_ADDRESS
+                  name: {{ .Values.webapi.name }}-config-map
+            - name: CORS_ORIGIN
+              valueFrom:
+                configMapKeyRef:
+                  key: CORS_ORIGIN
+                  name: {{ .Values.webapi.name }}-config-map
+            - name: MIN_BID
+              valueFrom:
+                configMapKeyRef:
+                  key: MIN_BID
+                  name: {{ .Values.webapi.name }}-config-map
+            - name: MAX_BID
+              valueFrom:
+                configMapKeyRef:
+                  key: MAX_BID
+                  name: {{ .Values.webapi.name }}-config-map
       {{- if .Values.webapi.volumes }}
       volumes: {{- toYaml .Values.webapi.volumes | nindent 8 }}
       {{- end }}

@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  labels:
+    app: {{ .Values.webapi.name }}-config-map
+  name: {{ .Values.webapi.name }}-config-map
+data:
+  REFUNDS_DB_PATH: {{ quote .Values.data.refunds.db.path }}
+  OPERATIONS_LOG_DB_PATH: {{ quote .Values.data.operations.log.db.path }}
+  CIL_UTILS_API_URL: {{ quote .Values.data.cil.utils.api.url }}
+  CIL_UTILS_RPC_PORT: {{ squote .Values.data.cil.utils.rpc.port }}
+  CIL_UTILS_RPC_ADDRESS: {{ quote .Values.data.cil.utils.rpc.address }}
+  CIL_UTILS_RPC_USER: {{ quote .Values.data.cil.utils.rpc.user }}
+  CIL_UTILS_RPC_PASS: {{ quote .Values.data.cil.utils.rpc.pass }}
+  POOL_WALLET_ADDRESS: {{ quote .Values.data.pool.wallet.address }}
+  POOL_WALLET_PRIVATE_KEY: {{ quote .Values.data.pool.wallet.private.key }}
+  POOL_WALLET_PUBLIC_KEY: {{ quote .Values.data.pool.wallet.public.key }}
+  PROJECT_WALLET_ADDRESS: {{ quote .Values.data.project.wallet.address }}
+  PROFIT_WALLET_ADDRESS: {{ quote .Values.data.profit.wallet.address }}
+  CORS_ORIGIN: {{ quote .Values.data.cors.origin }}
+  MIN_BID: {{ squote .Values.data.min.bid }}
+  MAX_BID: {{ squote .Values.data.max.bid }}
+
